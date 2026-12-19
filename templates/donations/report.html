@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Donation report</title></head>
+<body>
+  <h1>Donation report</h1>
+  <p>Grand total: <strong>{{ grand_total|floatformat:2 }}</strong> &middot; <a href="{% url 'donations:export' %}">Download CSV</a></p>
+  <h2>By donor</h2>
+  <table border="1" cellpadding="6">
+    <tr><th>Donor</th><th>Donations</th><th>Total</th></tr>
+    {% for row in by_donor %}
+      <tr><td>{{ row.donor__name }}</td><td>{{ row.count }}</td><td>{{ row.total|floatformat:2 }}</td></tr>
+    {% empty %}
+      <tr><td colspan="3">No donations recorded.</td></tr>
+    {% endfor %}
+  </table>
+  <h2>By month</h2>
+  <table border="1" cellpadding="6">
+    <tr><th>Month</th><th>Total</th></tr>
+    {% for row in by_month %}
+      <tr><td>{{ row.month|date:"F Y" }}</td><td>{{ row.total|floatformat:2 }}</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
